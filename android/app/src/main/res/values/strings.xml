@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Short launcher label (the full name is truncated on most home screens). -->
+    <string name="app_name">Burnout Care</string>
+    <string name="title_activity_main">Burnout Emotional Management</string>
+    <string name="package_name">com.burnoutcare.app</string>
+    <string name="custom_url_scheme">com.burnoutcare.app</string>
+</resources>

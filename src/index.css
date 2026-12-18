@@ -1,0 +1,187 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('./assets/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-lav: var(--lav);
+  --color-lav-soft: var(--lav-soft);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-sand: var(--sand);
+  --color-sand-soft: var(--sand-soft);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+}
+
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #efeee8;
+  --border: #e3e1d8;
+  --text: #22302a;
+  --muted: #5f6b65;
+  --primary: #4a7560;
+  --primary-soft: #e2ede5;
+  --on-primary: #ffffff;
+  --lav: #6f63a8;
+  --lav-soft: #ece9f6;
+  --sky: #3f6f99;
+  --sky-soft: #e2ecf5;
+  --sand: #94661f;
+  --sand-soft: #f6ecda;
+  --rose: #a8524b;
+  --rose-soft: #f7e6e3;
+  --shadow: 0 1px 2px rgb(34 48 42 / 0.04), 0 6px 20px rgb(34 48 42 / 0.05);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #121614;
+  --surface: #1a201d;
+  --surface-2: #222a26;
+  --border: #2d3732;
+  --text: #e5ebe7;
+  --muted: #9da9a2;
+  --primary: #93c3a3;
+  --primary-soft: #223429;
+  --on-primary: #0f2219;
+  --lav: #b8aee6;
+  --lav-soft: #29253d;
+  --sky: #93b9dd;
+  --sky-soft: #1c2a37;
+  --sand: #e2b872;
+  --sand-soft: #352a17;
+  --rose: #e8a198;
+  --rose-soft: #3a2421;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+html {
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+html.text-large {
+  font-size: 18px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+}
+#root {
+  min-height: 100dvh;
+}
+button,
+a,
+label {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pb-nav {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+}
+.transition-soft {
+  transition: background-color 180ms ease, color 180ms ease, opacity 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.press:active {
+  transform: scale(0.98);
+}
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  transition: none !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 220ms ease-out both;
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.animate-sheet {
+  animation: sheet-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.animate-fade-in {
+  animation: fade-in 200ms ease-out both;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.lazy-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 88px;
+}
+input[type='time']::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+}
+.dark input[type='time']::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
