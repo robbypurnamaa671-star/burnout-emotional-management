@@ -6,15 +6,7 @@ import { Button, Chip, Field, inputClass } from '@/components/ui';
 import { WEEKDAY_LABELS } from '@/lib/date';
 
 export function Logo({ className = 'size-16' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 512 512" className={className} aria-hidden>
-      <rect width="512" height="512" rx="128" fill="var(--primary)" />
-      <circle cx="256" cy="256" r="150" fill="none" stroke="var(--on-primary)" strokeWidth="16" opacity=".3" />
-      <path d="M256 140c-70 44-96 104-82 158 12 46 48 74 82 74s70-28 82-74c14-54-12-114-82-158z" fill="var(--on-primary)" />
-      <path d="M256 196v168" stroke="var(--primary)" strokeWidth="14" strokeLinecap="round" />
-      <path d="M256 262l-38-30M256 304l38-30" stroke="var(--primary)" strokeWidth="12" strokeLinecap="round" />
-    </svg>
-  );
+  return <img src="./logo.webp" className={className} alt="" draggable={false} />;
 }
 
 export default function Onboarding() {
