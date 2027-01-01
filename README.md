@@ -73,7 +73,7 @@ Android configuration already applied:
 - **`allowBackup="false"`** and data-extraction rules that exclude everything, so emotional data never goes to Google cloud backup or device-to-device transfer. Users move data with the JSON backup.
 - `POST_NOTIFICATIONS` for optional reminders (asked only when the user turns one on). `SCHEDULE_EXACT_ALARM` is removed, so reminders are inexact and the app needs no exact-alarm declaration on Play.
 - Storage permission only for Android 10 and older (saving backups to Documents).
-- Android 12+ SplashScreen API with light and dark backgrounds; adaptive launcher icons and splash images generated from `assets/` (`node scripts/make-assets.mjs && npx @capacitor/assets generate --android`). Monochrome notification icon `ic_stat_leaf`.
+- Android 12+ SplashScreen API; adaptive launcher icons and splash images generated from the PNGs in `assets/` (`npx @capacitor/assets generate --android`; `scripts/make-assets.mjs` draws the previous artwork and would overwrite them). The full-screen opening artwork is `public/splash.webp`, shown by `index.html` and faded out by `src/splash.ts` (Android 12+ only allows an icon in the system splash). Monochrome notification icon `ic_stat_leaf`.
 - Edge-to-edge with safe-area insets; status-bar icons follow the theme. `adjustResize` keeps the keyboard off text fields.
 - Back button: closes a sheet → goes back → from a tab returns to Today → on Today, press twice to exit.
 
